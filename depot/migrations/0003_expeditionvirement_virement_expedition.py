@@ -12,25 +12,84 @@ class Migration(migrations.Migration):
         ('depot', '0002_produitdepot_stockdepot_alter_lotdepot_produit'),
     ]
 
+
     operations = [
-        migrations.CreateModel(
-            name='ExpeditionVirement',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('date_creation', models.DateTimeField(auto_now_add=True, verbose_name="Date de l'expédition")),
-                ('statut', models.CharField(choices=[('valide', 'Validée'), ('annule', 'Annulée')], default='valide', max_length=20, verbose_name='Statut')),
-                ('commentaire', models.CharField(blank=True, max_length=255, null=True, verbose_name='Commentaire')),
-                ('utilisateur', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to=settings.AUTH_USER_MODEL, verbose_name='Utilisateur')),
+        # La table ExpeditionVirement existe déjà sur TiDB.
+        # On met uniquement l'état Django à jour.
+        migrations.SeparateDatabaseAndState(
+            database_operations=[],
+            state_operations=[
+                migrations.CreateModel(
+                    name='ExpeditionVirement',
+                    fields=[
+                        ('id', models.BigAutoField(
+                            auto_created=True,
+                            primary_key=True,
+                            serialize=False,
+                            verbose_name='ID'
+                        )),
+                        ('date_creation', models.DateTimeField(
+                            auto_now_add=True,
+                            verbose_name="Date de l'expédition"
+                        )),
+                        ('statut', models.CharField(
+                            choices=[
+                                ('valide', 'Validée'),
+                                ('annule', 'Annulée')
+                            ],
+                            default='valide',
+                            max_length=20,
+                            verbose_name='Statut'
+                        )),
+                        ('commentaire', models.CharField(
+                            blank=True,
+                            max_length=255,
+                            null=True,
+                            verbose_name='Commentaire'
+                        )),
+                        ('utilisateur', models.ForeignKey(
+                            blank=True,
+                            null=True,
+                            on_delete=django.db.models.deletion.SET_NULL,
+                            to=settings.AUTH_USER_MODEL,
+                            verbose_name='Utilisateur'
+                        )),
+                    ],
+                    options={
+                        'verbose_name': 'Expédition vers le magasin',
+                        'verbose_name_plural': 'Expéditions vers le magasin',
+                        'ordering': ['-date_creation'],
+                    },
+                ),
             ],
-            options={
-                'verbose_name': 'Expédition vers le magasin',
-                'verbose_name_plural': 'Expéditions vers le magasin',
-                'ordering': ['-date_creation'],
-            },
         ),
+
+        # Première opération : créer uniquement la colonne.
         migrations.AddField(
             model_name='virement',
             name='expedition',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='lignes', to='depot.expeditionvirement', verbose_name='Expédition'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name='lignes',
+                to='depot.expeditionvirement',
+                verbose_name='Expédition',
+                db_constraint=False,
+            ),
+        ),
+
+        # Deuxième opération : ajouter la clé étrangère.
+        migrations.AlterField(
+            model_name='virement',
+            name='expedition',
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name='lignes',
+                to='depot.expeditionvirement',
+                verbose_name='Expédition',
+            ),
         ),
     ]

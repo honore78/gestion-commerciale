@@ -308,9 +308,9 @@ from django.dispatch import receiver
 
 
 @receiver(post_save, sender=LigneVente)
-def update_stock_on_sale(sender, instance, created, **kwargs):
-    
-    if not created:
+def update_stock_on_sale(sender, instance, created, raw=False, **kwargs):
+
+    if raw or not created:
         return
 
     produit = instance.produit

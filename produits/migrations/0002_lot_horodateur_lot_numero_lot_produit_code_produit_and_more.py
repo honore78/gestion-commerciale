@@ -28,7 +28,23 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='produit',
             name='code_produit',
-            field=models.CharField(blank=True, max_length=100, null=True, unique=True, verbose_name='Code produit (SKU)'),
+            field=models.CharField(
+                blank=True,
+                max_length=100,
+                null=True,
+                verbose_name='Code produit (SKU)'
+            ),
+        ),
+        migrations.AlterField(
+            model_name='produit',
+            name='code_produit',
+            field=models.CharField(
+                blank=True,
+                max_length=100,
+                null=True,
+                unique=True,
+                verbose_name='Code produit (SKU)'
+            ),
         ),
         migrations.AlterField(
             model_name='lot',

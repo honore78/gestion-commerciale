@@ -255,13 +255,13 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 
 @receiver(post_save, sender=Lot)
-def on_lot_created_update_stock(sender, instance, created, **kwargs):
+def on_lot_created_update_stock(sender, instance, created, raw=False, **kwargs):
     """
     Lorsqu’un Lot est créé :
     - mise à jour ou création du Stock pour le produit
     - ajout d’une ligne d’historique (Mouvement de stock).
     """
-    if not created:
+    if raw or not created:
         return
 
     produit = instance.produit

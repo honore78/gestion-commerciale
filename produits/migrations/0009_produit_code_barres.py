@@ -13,6 +13,22 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='produit',
             name='code_barres',
-            field=models.CharField(blank=True, max_length=100, null=True, unique=True, verbose_name='Code-barres'),
+            field=models.CharField(
+                blank=True,
+                max_length=100,
+                null=True,
+                verbose_name='Code-barres'
+            ),
+        ),
+        migrations.AlterField(
+            model_name='produit',
+            name='code_barres',
+            field=models.CharField(
+                blank=True,
+                max_length=100,
+                null=True,
+                unique=True,
+                verbose_name='Code-barres'
+            ),
         ),
     ]

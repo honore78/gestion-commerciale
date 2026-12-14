@@ -33,3 +33,17 @@ media/
 .idea/
 
 myproject/settings_backup.py
+
+venv_render/
+
+# Fichiers temporaires de migration TiDB
+preparer_fixtures_tidb.py
+restaurer_groupes_tidb.py
+importer_journaux_tidb.py
+dependances_installees.txt
+plan_migrations.txt
+
+# Fichiers de sauvegarde et fixtures temporaires
+*_tidb.json
+sauvegarde_donnees*.json
+tmp_journaux/
