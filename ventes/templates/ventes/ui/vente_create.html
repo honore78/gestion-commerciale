@@ -1,0 +1,102 @@
+{% extends "ventes/ui/base.html" %}
+
+{% block title %}Nouvelle Vente{% endblock %}
+
+{% block content %}
+<h2>Nouvelle Vente</h2>
+
+<form method="post" id="vente-form">
+    {% csrf_token %}
+    <div>
+        <label>Nom du client :</label>
+        <input type="text" name="client" required>
+    </div>
+
+    <div>
+        <label>Mode de prix :</label>
+        <select name="mode_prix">
+            <option value="detail">Prix détail</option>
+            <option value="gros">Prix gros</option>
+        </select>
+    </div>
+
+    <div>
+        <label>Mode de paiement :</label>
+        <select name="mode_paiement">
+            <option value="cash">Cash</option>
+            <option value="credit">Crédit</option>
+        </select>
+    </div>
+
+    <h3>Produits</h3>
+    <table id="produits-table">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix Unitaire</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <select id="produit-select">
+        <option value="">-- Choisir un produit --</option>
+        {% for produit in produits %}
+            <option value="{{ produit.id }}" data-prix-detail="{{ produit.prix_detail }}" data-prix-gros="{{ produit.prix_gros }}">
+                {{ produit.nom }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="button" id="add-produit">Ajouter</button>
+
+    <div style="margin-top:10px;">
+        <strong>Total Vente: $<span id="total-vente">0.00</span></strong>
+    </div>
+
+    <button type="submit">Valider la vente</button>
+</form>
+
+<script>
+const addBtn = document.getElementById('add-produit');
+const selectProduit = document.getElementById('produit-select');
+const tbody = document.querySelector('#produits-table tbody');
+const totalVenteSpan = document.getElementById('total-vente');
+
+let totalVente = 0;
+
+addBtn.addEventListener('click', () => {
+    const prodId = selectProduit.value;
+    const prodOption = selectProduit.selectedOptions[0];
+    if(!prodId) return;
+
+    const prixDetail = parseFloat(prodOption.dataset.prixDetail);
+    const prixGros = parseFloat(prodOption.dataset.prixGros);
+    const quantite = 1;
+    const modePrix = document.querySelector('select[name="mode_prix"]').value;
+    const prix = modePrix === 'detail' ? prixDetail : prixGros;
+    const montant = prix * quantite;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+        <td><input type="hidden" name="produit_id[]" value="${prodId}">${prodOption.text}</td>
+        <td><input type="number" name="quantite[]" value="${quantite}" min="1"></td>
+        <td>${prix.toFixed(2)}</td>
+        <td class="montant">${montant.toFixed(2)}</td>
+        <td><button type="button" class="supprimer">X</button></td>
+    `;
+    tbody.appendChild(tr);
+
+    totalVente += montant;
+    totalVenteSpan.textContent = totalVente.toFixed(2);
+
+    tr.querySelector('.supprimer').addEventListener('click', ()=>{
+        totalVente -= montant;
+        totalVenteSpan.textContent = totalVente.toFixed(2);
+        tr.remove();
+    });
+});
+</script>
+{% endblock %}

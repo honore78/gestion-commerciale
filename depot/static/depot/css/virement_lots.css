@@ -1,0 +1,11 @@
+.informations-lot {
+    margin-top: 6px;
+    padding: 7px;
+    background: #f1f5f9;
+    border-left: 3px solid #2563eb;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #334155;
+    max-width: 500px;
+    white-space: normal;
+}

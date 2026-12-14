@@ -1,0 +1,20 @@
+/* --- Titres de colonnes VenteAdmin --- */
+#result_list thead th {
+    background-color: #00BFFF; /* bleu clair */
+    color: white;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    /*text-align: center;*/
+}
+
+/* --- Colonne VENTE dans LigneVenteAdmin selon statut de la vente --- */
+.ligne-vente-vente-valide {
+    color: #007bff; /* bleu */
+    font-weight: bold;
+}
+
+.ligne-vente-vente-annule {
+    color: #b30000; /* rouge foncé */
+    font-weight: bold;
+}

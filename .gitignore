@@ -1,0 +1,35 @@
+
+# Environnement Python
+venv/
+.venv/
+env/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Paramètres confidentiels
+.env
+.env.*
+!.env.example
+
+# Sauvegardes de bases de données
+*.sql
+*.json
+*.dump
+*.bak
+
+# Fichiers locaux
+db.sqlite3
+*.log
+
+# Fichiers générés
+staticfiles/
+media/
+
+# Configuration des éditeurs
+.vscode/
+.idea/
+
+myproject/settings_backup.py

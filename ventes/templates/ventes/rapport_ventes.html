@@ -1,0 +1,199 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block title %}Rapport Ventes{% endblock %}
+
+{% block content %}
+<div id="zone-fixe">
+
+<!-- Titre principal -->
+
+
+<h1 style="font-size:28px; color:#1a237e; margin-bottom:20px; font-weight:bold; text-shadow:1px 1px 2px rgba(0,0,0,0.1);">
+    Rapport des Ventes
+</h1>
+
+<!-- Formulaire de filtrage compact et élégant -->
+<form method="get" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:15px; align-items:flex-end; background:#f0f4f8; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+    <div style="display:flex; flex-direction:column;">
+        <label for="date_debut" style="font-size:13px; margin-bottom:3px; font-weight:bold; color:#0d47a1;">Date début:</label>
+        <input type="date" id="date_debut" name="date_debut" value="{{ date_debut|default:'' }}" class="vDateField" style="padding:4px 6px; border-radius:4px; border:1px solid #ccc;">
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+        <label for="date_fin" style="font-size:13px; margin-bottom:3px; font-weight:bold; color:#0d47a1;">Date fin:</label>
+        <input type="date" id="date_fin" name="date_fin" value="{{ date_fin|default:'' }}" class="vDateField" style="padding:4px 6px; border-radius:4px; border:1px solid #ccc;">
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+        <label for="statut" style="font-size:13px; margin-bottom:3px; font-weight:bold; color:#0d47a1;">Statut:</label>
+        <select name="statut" id="statut" style="padding:4px 6px; border-radius:4px; border:1px solid #ccc;">
+            <option value="">--Tous--</option>
+            <option value="valide" {% if statut == 'valide' %}selected{% endif %}>Validée</option>
+            <option value="annulee" {% if statut == 'annulee' %}selected{% endif %}>Annulée</option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit" class="button default" style="padding:6px 14px; font-size:13px; background:#1a237e; color:white; border:none; border-radius:4px; cursor:pointer; transition:background 0.2s;">
+            Filtrer
+        </button>
+    </div>
+
+    <div style="display:flex; flex-direction:column;">
+    <label for="q" style="font-size:13px; margin-bottom:3px; font-weight:bold; color:#0d47a1;">Recherche:</label>
+    <input type="text" name="q" id="q" value="{{ q|default:'' }}" placeholder="Client, Produit..." style="padding:4px 6px; border-radius:4px; border:1px solid #ccc;">
+</div>
+
+</form>
+
+<!-- Boutons Imprimer et Export PDF -->
+<div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
+    <button type="button" onclick="window.print();"
+            style="padding:6px 14px; font-size:13px; background:#388e3c; color:white; border:none; border-radius:4px; cursor:pointer; transition:background 0.2s;">
+        🖨️ Imprimer
+    </button>
+
+    <!-- <a href="{% url 'ventes:rapport_ventes' %}" target="_blank"
+       style="padding:6px 14px; font-size:13px; background:#d32f2f; color:white; border:none; border-radius:4px; text-decoration:none; display:inline-block; text-align:center; transition:background 0.2s;">
+        📄 Export PDF
+    </a>Ventes -->
+</div>
+
+
+{% if ventes %}
+<!-- Bloc Totaux en 3 colonnes compactes -->
+<div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:15px;">
+    <!-- Ventes -->
+    <div style="flex:1; min-width:180px; background:#e3f2fd; font-size: 18px !important; padding:10px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 5px; font-size:14px; color:#0d47a1;"><strong>ENTREES</strong></h3>
+        <p style="margin:2px 0;"><strong>CA:</strong> <strong>{{ total_ca|floatformat:2 }} $</strong></p>
+        <p style="margin:2px 0;"><strong>Cash:</strong> <strong>{{ total_cash|floatformat:2 }} $</strong></p>
+        <p style="margin:2px 0;"><strong>Paiements:</strong><strong> {{ total_paiements|floatformat:2 }} $</strong></p>
+    </div>
+
+    <!-- Sorties -->
+    <div style="flex:1; min-width:180px; background:#e8f5e9; font-size: 18px !important; padding:10px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 5px; font-size:14px; color:#1b5e20;"><strong>SORTIES</strong></h3>
+        <p style="margin:2px 0;"><strong>Crédits:</strong> <strong>{{ total_credits|floatformat:2 }} $</strong></p>
+        <p style="margin:2px 0;"><strong>Dépenses:</strong><strong> {{ total_depenses|floatformat:2 }} $</strong></p>
+    </div>
+
+    <!-- Bénéfices -->
+    <div style="flex:1; min-width:180px; background:#fff3e0; font-size: 18px !important; padding:10px; border-radius:6px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
+        <h3 style="margin:0 0 5px; font-size:14px; color:#e65100;"><strong>BENEFICES et ENTREES T.</strong></h3>
+        <p style="margin:2px 0;"><strong>TOTAL ENTREES:</strong><strong> {{ total_entrees|floatformat:2 }} $</strong></p>
+        <p style="margin:2px 0;"><strong>Intérêts Générés:</strong><strong> {{ total_interets|floatformat:2 }} $</strong></p>
+    </div>
+</div>
+</div>
+<!-- Table compacte -->
+<table class="adminlist" style="width:100%; border-collapse:collapse; font-family:Arial,sans-serif; font-size:13px; background:#f5f5f5;">
+    <thead>
+        <tr class="custom-header">
+            <th>ID</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Produit</th>
+            <th>Qté</th>
+            <th>Prix</th>
+            <th>Total</th>
+            <th>Intérêt</th>
+            <th>Mode</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+
+
+
+
+    <tbody>
+        {% for vente in ventes %}
+            {% for ligne in vente.lignes.all %}
+                <tr style="text-align:center; border-bottom:1px solid #ddd;
+                           background:{% cycle '#ffffff' '#eceff1' %};
+                           {% if vente.statut == 'annulee' %}color:#b71c1c; font-style:italic;{% endif %}">
+                    <td style="padding:6px 4px;">{{ vente.id }}</td>
+                    <td style="padding:6px 4px;">{{ vente.date_vente|date:"d/m/Y H:i" }}</td>
+                    <td style="padding:6px 4px;">{{ vente.client }}</td>
+                    <td style="padding:6px 4px;">{{ ligne.produit.nom }}</td>
+                    <td style="padding:6px 4px;">{{ ligne.quantite }}</td>
+                    <td style="padding:6px 4px;">{{ ligne.prix_unitaire|floatformat:2 }} $</td>
+                    <td style="padding:6px 4px;">{{ ligne.montant|floatformat:2 }} $</td>
+                    <td style="padding:6px 4px;">{{ ligne.interet|floatformat:2 }} $</td>
+                    <td style="padding:6px 4px;">{{ vente.get_mode_paiement_display }}</td>
+                    <td style="padding:6px 4px;">
+                        <strong>{{ vente.get_statut_display }}</strong>
+                        {% if vente.statut == 'annulee' %}
+                            <span style="font-size:11px; color:#d32f2f; font-weight:bold;"></span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+
+<style>
+/* Force le background des titres et le texte blanc */
+.adminlist thead tr.custom-header th {
+    background-color: #00BFFF !important;
+    color: white !important;
+    font-weight: bold;
+    font-size: 15px !important;
+    text-align: center;
+    padding: 8px 6px;
+    border-bottom: 2px solid #0d47a1;
+}
+
+/* Hover léger pour le tbody */
+.adminlist tbody tr:hover {
+    background-color: #cfd8dc !important;
+    text-align: center;
+}
+</style>
+
+
+
+<style>
+#zone-fixe {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    background: white;
+    padding-bottom: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+}
+
+/* Le tableau peut défiler sous la zone figée */
+.adminlist {
+    position: relative;
+}
+
+/* Sécurité pour l'entête du tableau */
+.adminlist thead th {
+    background-color: #00BFFF !important;
+    color: white !important;
+}
+
+</style>
+<style>
+    /* Figer l’en-tête du tableau sans casser l’alignement */
+.adminlist thead th {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Évite le décalage horizontal */
+.adminlist {
+    table-layout: fixed;
+    width: 100%;
+}
+
+</style>
+
+{% else %}
+<p style="font-size:14px; color:#555;">Aucune vente trouvée pour cette période.</p>
+{% endif %}
+{% endblock %}

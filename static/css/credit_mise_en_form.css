@@ -1,0 +1,49 @@
+/* --- Couleurs des statuts --- */
+.statut-en-cours {
+    display: inline-block;
+    padding: 4px 10px;
+    color: white;
+    background-color: #d9534f; /* rouge clair */
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.statut-partiel{
+    display: inline-block;
+    padding: 4px 10px;
+    color: white;
+    background-color: #d9534f; /* rouge clair */
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.statut-paye {
+    display: inline-block;
+    padding: 4px 10px;
+    color: white;
+    background-color: #28a745; /* vert */
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.statut-valide {
+    color: #007bff; /* bleu */
+    font-weight: bold;
+}
+
+.statut-annule {
+    color: #b30000; /* rouge foncé */
+    font-weight: bold;
+}
+
+/* --- Titres de colonnes --- */
+#result_list thead th {
+    background-color: #00BFFF;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}

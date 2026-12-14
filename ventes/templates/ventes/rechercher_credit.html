@@ -1,0 +1,35 @@
+<h1>Recherche de crédit client</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Rechercher</button>
+</form>
+
+<hr>
+
+{% if message %}
+    <p style="color:red;">{{ message }}</p>
+{% endif %}
+
+{% if ventes %}
+    <h3>Crédit total dû : <strong>{{ credit_total }} FC</strong></h3>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID Vente</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th>Crédit</th>
+        </tr>
+
+        {% for vente in ventes %}
+        <tr>
+            <td>{{ vente.id }}</td>
+            <td>{{ vente.client_nom }}</td>
+            <td>{{ vente.date_vente }}</td>
+            <td>{{ vente.creance }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}

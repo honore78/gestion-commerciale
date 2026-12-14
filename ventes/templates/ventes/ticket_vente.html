@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Vente</title>
+    <style>
+        body {
+            font-family: monospace;
+            font-size: 12px;
+            width: 280px;
+        }
+        .center {
+            text-align: center;
+        }
+        hr {
+            border: none;
+            border-top: 1px dashed #000;
+        }
+        table {
+            width: 100%;
+        }
+        td {
+            padding: 2px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="center">
+    <strong>Off. PHARMACEUTIQUE KARAMA2</strong><br>
+    PLACE MULAMBA/Bukavu/Sud-Kivu/RDC<br>
+    IdNat : 22-G 4701-N2448p<br>
+    Tél: +243 897 702 893, +243 994 450 385<br>
+    pharmaciekarama@gmail.com
+</div>
+
+<hr>
+
+<div class="center">
+    <strong>FACTURE N° {{ vente.id }}</strong><br>
+    Date: {{ vente.date_vente|date:"d/m/Y H:i:s" }}<br>
+    Client: {{ vente.client|default:"-" }}
+</div>
+
+<hr>
+
+<table>
+    <tr>
+        <td>Produit</td>
+        <td>xQte</td>
+        <td>PU</td>
+        <td>Total</td>
+    </tr>
+
+    {% for ligne in lignes %}
+    <tr>
+        <td>{{ ligne.produit.nom }}</td>
+        <td>x{{ ligne.quantite }}</td>
+        <td>{{ ligne.prix_unitaire }} $</td>
+        <td>{{ ligne.total|floatformat:2 }} $</td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<strong>Total : {{ vente.total }} $</strong><br>
+Modalité : {{ vente.get_mode_paiement_display }}
+
+<hr>
+
+<div class="center">
+    Merci pour votre achat !
+</div>
+
+<!-- POUR OUVRIR UNE FENETRE -->
+<!--<script>
+    window.print();
+</script>
+-->
+<script>
+    window.onload = function () {
+        window.print();
+    };
+
+    window.onafterprint = function () {
+        window.location.href = "/admin/ventes/vente/add/";
+    };
+</script>
+
+
+</body>
+</html>

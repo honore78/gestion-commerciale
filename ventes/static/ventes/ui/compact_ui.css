@@ -1,0 +1,130 @@
+/* ================= CARD ================= */
+
+
+
+.ui-card {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #fff;
+}
+
+.ui-card-title {
+    font-size: 13px;
+    margin: 0 0 6px 0;
+    font-weight: 600;
+}
+
+/* ================= FORM ================= */
+.ui-form.aligned .form-row {
+    margin-bottom: 6px;
+}
+
+/* 2 colonnes */
+.form-row.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* 1 colonne */
+.form-row.one-col {
+    display: block;
+}
+
+/* colonne */
+.form-col {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* label compact */
+.form-col label {
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* inputs */
+.form-col input,
+.form-col select,
+.form-col textarea,
+.form-col .select2-container {
+    flex: 1;
+    height: 28px;
+    padding: 3px 6px;
+    font-size: 13px;
+}
+
+/* ================= TABLE ================= */
+.ui-table th,
+.ui-table td {
+    padding: 4px 6px;
+    font-size: 13px;
+}
+
+/* ================= ACTION ================= */
+.ui-actions {
+    margin-top: 6px;
+}
+
+/* ================= CREDIT ================= */
+.credit-only {
+    display: none;
+}
+
+
+/* ================= CARDS ================= */
+.ui-card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+    background-color: #fff;
+}
+
+.ui-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* ================= FORM ================= */
+.ui-form .ui-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2px; /* réduit l’espace entre les champs */
+}
+
+.ui-form label {
+    font-size: 12px;
+    margin-bottom: 1px;
+}
+
+.ui-form input,
+.ui-form select {
+    height: 28px;
+    padding: 2px 6px;
+    font-size: 13px;
+}
+
+/* Champs crédit masqués par défaut */
+#credit-fields {
+    display: none;
+}
+
+/* ================= TABLE ================= */
+.ui-table th,
+.ui-table td {
+    padding: 3px 6px !important;
+    font-size: 13px;
+}
+
+
+.remove-line {
+    display: none;
+}
+tbody tr:hover .remove-line {
+    display: inline-block;
+}

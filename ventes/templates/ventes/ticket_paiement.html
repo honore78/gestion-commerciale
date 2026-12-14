@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Reçu de paiement</title>
+
+    <style>
+        @media print {
+            body {
+                width: 80mm;
+                margin: 0;
+            }
+        }
+
+        body {
+            width: 80mm;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: bold;
+        }
+
+        .line {
+            border-top: 1px dashed #000;
+            margin: 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="center bold">
+        PHARMACIE KARAMA
+    </div>
+    <div class="center">
+        PLACE MULAMBA/Bukavu/Sud-Kivu/RDC,
+    </div>
+    <div class="center">
+        IdNat : 22-G 4701-N2448p
+    </div>
+    <div class="center">
+        Tél: +243 897 702 893, +243 994 450
+    </div>
+    <div class="center">
+        385, pharmaciekarama@gmail.com
+    </div>
+
+    <div class="line"></div>
+
+    <div class="center bold">
+        REÇU DE PAIEMENT
+    </div>
+
+    <div class="line"></div>
+
+    <div>
+        Date: {{ paiement.date_paiement|date:"d/m/Y H:i:s" }}
+    </div>
+    <div>
+        Client: {{ paiement.nom_client|upper }}
+    </div>
+    <div>
+        Facture N°: {{ paiement.factures }}
+    </div>
+
+    <div class="line"></div>
+
+    <div>
+        Montant Payé: {{ paiement.montant }} $
+    </div>
+    <div>
+        Solde Restant: {{ paiement.montant_restant_apres }} $
+    </div>
+    <div>
+    Statut:
+    {% if paiement.montant_restant_apres == 0 %}
+        Payé
+    {% else %}
+        Crédit
+    {% endif %}
+    </div>
+
+
+    {% if paiement.annule %}
+        <div class="line"></div>
+        <div class="center bold" style="color:red;">
+            ❌ PAIEMENT ANNULÉ
+        </div>
+    {% endif %}
+
+    <div class="line"></div>
+
+    <div class="center">
+        Merci pour votre confiance
+    </div>
+
+
+
+
+<script>
+    window.onload = function () {
+        window.print();
+    };
+
+    window.onafterprint = function () {
+        window.location.href = "/admin/ventes/paiement/add/";
+    };
+</script>
+
+</body>
+</html>

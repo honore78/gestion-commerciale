@@ -1,0 +1,50 @@
+/* === TITRES DU TABLEAU INLINE === */
+.inline-group .inline-related h2,        /* titre de la section inline */
+.inline-group .inline-related h3 {
+    background-color: #00BFFF;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 10px;
+    margin: 0 0 8px 0;
+    border-radius: 6px;
+}
+
+/* header du tableau tabulaire inline */
+.inline-related table thead th {
+    background-color: #e6f8ff;
+    color: #003366;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-bottom: 2px solid #00BFFF;
+    text-align: center;
+}
+
+/* cellules inline */
+.inline-related table tbody td {
+    padding: 6px 8px;
+    vertical-align: middle;
+}
+
+/* classes utilitaires que le JS (ou ton admin) peut ajouter */
+.ligne-vente-vente-valide {
+    color: #007bff !important; /* bleu */
+    font-weight: bold;
+}
+
+.ligne-vente-vente-annule {
+    color: #b30000 !important; /* rouge foncé */
+    font-weight: bold;
+}
+
+/* si tu veux colore whole row when class added to TR */
+.inline-related tbody tr.ligne-vente-row-valide td {
+    color: #007bff;
+    font-weight: 600;
+}
+.inline-related tbody tr.ligne-vente-row-annule td {
+    color: #b30000;
+    font-weight: 600;
+}

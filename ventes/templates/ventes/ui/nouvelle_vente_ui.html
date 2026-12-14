@@ -1,0 +1,166 @@
+{% extends "ventes/ui/base.html" %}
+{% load static %}
+
+{% block title %}Nouvelle vente{% endblock %}
+
+{% block content %}
+
+<h4 class="mb-3">Nouvelle vente</h4>
+
+<form method="post" class="ui-form" id="vente-form">
+    {% csrf_token %}
+
+    {{ form.media }}
+    {{ formset.media }}
+    {{ formset.management_form }}
+
+    <!-- Erreurs générales -->
+    {% if form.errors or formset.errors or formset.non_form_errors %}
+        <div class="alert alert-danger">
+            <strong>Impossible d'enregistrer la vente. Vérifie les erreurs :</strong>
+            {{ form.non_field_errors }}
+            {{ formset.non_form_errors }}
+
+            {% for erreur in formset.errors %}
+                {% if erreur %}
+                    <p>{{ erreur }}</p>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Informations de la vente -->
+    <div class="ui-card mb-3">
+        <h6>Informations de la vente</h6>
+
+        <div class="row g-2">
+            <div class="col-md-4">
+                {{ form.client.label_tag }}
+                {{ form.client }}
+                {{ form.client.errors }}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.mode_prix.label_tag }}
+                {{ form.mode_prix }}
+                {{ form.mode_prix.errors }}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.mode_paiement.label_tag }}
+                {{ form.mode_paiement }}
+                {{ form.mode_paiement.errors }}
+            </div>
+        </div>
+
+        <div id="credit-fields" class="row g-2 mt-2">
+            <div class="col-md-4">
+                {{ form.creancier.label_tag }}
+                {{ form.creancier }}
+                {{ form.creancier.errors }}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.numero_tele.label_tag }}
+                {{ form.numero_tele }}
+                {{ form.numero_tele.errors }}
+            </div>
+
+            <div class="col-md-4">
+                {{ form.montant_a_payer.label_tag }}
+                {{ form.montant_a_payer }}
+                {{ form.montant_a_payer.errors }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Lignes de produits -->
+    <div class="ui-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Produits vendus</h6>
+
+            <button type="button" id="add-line" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle"></i> Ajouter une ligne
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered align-middle ui-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Lot</th>
+                        <th>Quantité</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lignes-vente">
+                    {% for f in formset %}
+                    <tr class="ligne-form">
+                        {{ f.id }}
+
+                        <td>
+                            {{ f.produit }}
+                            {{ f.produit.errors }}
+                        </td>
+
+                        <td>
+                            {{ f.lot }}
+                            {{ f.lot.errors }}
+                        </td>
+
+                        <td>
+                            {{ f.quantite }}
+                            {{ f.quantite.errors }}
+                        </td>
+
+                        <td>
+                            {{ f.DELETE }}
+                            <button type="button" class="btn btn-danger btn-sm remove-line">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        <i class="bi bi-check-circle"></i> Enregistrer la vente
+    </button>
+</form>
+
+<!-- Modèle d'une nouvelle ligne -->
+<template id="empty-form">
+    <tr class="ligne-form">
+        {{ formset.empty_form.id }}
+
+        <td>
+            {{ formset.empty_form.produit }}
+        </td>
+
+        <td>
+            {{ formset.empty_form.lot }}
+        </td>
+
+        <td>
+            {{ formset.empty_form.quantite }}
+        </td>
+
+        <td>
+            {{ formset.empty_form.DELETE }}
+            <button type="button" class="btn btn-danger btn-sm remove-line">
+                <i class="bi bi-trash"></i>
+            </button>
+        </td>
+    </tr>
+</template>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'ventes/ui/nouvelle_vente_ui.js' %}"></script>
+{% endblock %}

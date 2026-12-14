@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin_scroll_horizontal.css' %}">
+    <script src="{% static 'js/admin_scroll_horizontal.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/nav_applications.css' %}">
+<script src="{% static 'js/nav_applications.js' %}"></script>
+    <!-- ✅ Select2 CSS -->
+    {% load static %}
+
+<!-- ✅ jQuery -->
+    <link href="{% static 'autocomplete_light/vendor/select2.min.css' %}" rel="stylesheet">
+    <script src="{% static 'autocomplete_light/vendor/select2.full.js' %}"></script>
+    <script src="{% static 'autocomplete_light/vendor/jquery.init.js' %}"></script>
+    <script src="{% static 'autocomplete_light/autocomplete_light.js' %}"></script>
+
+
+
+    <!-- ✅ Initialisation automatique DAL + Select2 + fill_lot_by_product -->
+    <script src="{% static 'ventes/js/admin_autocomplete.js' %}"></script>
+
+    <script>
+    // ⚡ Support des ajouts dynamiques d'inlines DAL
+    document.addEventListener('DOMContentLoaded', function() {
+        function initDAL() {
+            if (typeof django !== 'undefined' && django.jQuery) {
+                django.jQuery('.autocomplete-light-widget').each(function() {
+                    autocomplete_light.init();
+                });
+            }
+        }
+
+        // Initialisation au chargement
+        initDAL();
+
+        // Ré-initialisation à chaque ajout d'inline
+        document.body.addEventListener('formset:added', function(event) {
+            initDAL();
+        });
+    });
+    </script>
+{% endblock %}
+{% block branding %}
+  <h1 id="site-name">
+    <a href="{% url 'admin:index' %}">💼 Mon administration</a>
+  </h1>
+{% endblock %}

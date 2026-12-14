@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture {{ vente.id }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            margin: 40px;
+            color: #000;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .infos {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        table th, table td {
+            border: 1px solid #000;
+            padding: 6px;
+            text-align: center;
+        }
+
+        table th {
+            background: #f0f0f0;
+        }
+
+        .totaux {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media print {
+            body {
+                margin: 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+<div style="display:flex; align-items:center; border-bottom:1px solid #000; padding-bottom:10px; margin-bottom:15px;">
+
+    <div style="flex:1;">
+        <img src="{% static 'images/karama1.png' %}" style="height:50px;">
+    </div>
+
+    <div style="flex:3; text-align:center;">
+        <strong>Off. PHARMACEUTIQUE KARAMA2</strong><br>
+        PLACE MULAMBA / Bukavu / Sud-Kivu / RDC<br>
+        Tél : +243 897 702 893, +243 994 450 385<br>
+        pharmaciekarama@gmail.com
+    </div>
+
+</div>
+
+
+<div class="infos">
+    <div>
+        <strong>Facture N° :</strong> {{ vente.id }}<br>
+        <strong>Date :</strong> {{ vente.date_vente|date:"d/m/Y H:i:s" }}
+    </div>
+    <div>
+        <strong>Client :</strong> {{ vente.client|default:"—" }}<br>
+        <strong>Vendeur :</strong> {{ vente.utilisateur }}
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nom du produit</th>
+            <th>Code produit</th>
+            <th>Lot</th>
+            <th>Date Expiration</th>
+            <th>Quantité</th>
+            <th>Prix unitaire</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ligne in lignes %}
+        <tr>
+            <td>{{ ligne.produit.nom }}</td>
+            <td>{{ ligne.produit.code_produit|default:"—" }}</td>
+            <td>{{ ligne.lot.numero_lot|default:"—" }}</td>
+            <td>
+                {% if ligne.lot.date_expiration %}
+                    {{ ligne.lot.date_expiration|date:"d/m/Y" }}
+                {% else %}
+                    —
+                {% endif %}
+            </td>
+            <td>{{ ligne.quantite }}</td>
+            <td>{{ ligne.prix_unitaire|floatformat:2 }} $</td>
+            <td>{{ ligne.total|floatformat:2 }} $</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+<div class="totaux">
+    <p><strong>Total général :</strong> {{ total|floatformat:2 }} $</p>
+    <p><strong>Mode de paiement :</strong> {{ vente.get_mode_paiement_display }}</p>
+
+</div>
+
+<div class="footer">
+    <p>Les produits vendus ne sont ni repris, ni échangés</p>
+    <p>Merci pour votre confiance.</p>
+</div>
+<script>
+    window.onload = function () {
+        window.print();
+    };
+</script>
+
+</body>
+</html>

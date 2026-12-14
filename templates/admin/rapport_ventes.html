@@ -1,0 +1,75 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block title %}Rapport Ventes{% endblock %}
+
+{% block content %}
+<h1>Rapport des Ventes</h1>
+
+<form method="get" class="form-inline" style="margin-bottom: 20px;">
+    <label for="date_debut">Date début:</label>
+    <input type="date" id="date_debut" name="date_debut" value="{{ date_debut|default:'' }}" class="vDateField" style="margin-right: 10px;">
+
+    <label for="date_fin">Date fin:</label>
+    <input type="date" id="date_fin" name="date_fin" value="{{ date_fin|default:'' }}" class="vDateField" style="margin-right: 10px;">
+
+    <label for="statut">Statut:</label>
+    <select name="statut" id="statut" style="margin-right: 10px;">
+        <option value="">--Tous--</option>
+        <option value="valide" {% if statut == 'valide' %}selected{% endif %}>Validée</option>
+        <option value="annulee" {% if statut == 'annulee' %}selected{% endif %}>Annulée</option>
+    </select>
+
+    <button type="submit" class="button default">Filtrer</button>
+</form>
+
+{% if ventes %}
+<div style="margin-bottom: 20px;">
+    <strong>Chiffre d'affaires (CA) :</strong> {{ total_ca|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Cash :</strong> {{ total_cash|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Paiements :</strong> {{ total_paiements|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Crédits :</strong> {{ total_credits|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Dépenses :</strong> {{ total_depenses|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Entrées :</strong> {{ total_entrees|floatformat:2 }} $ &nbsp;&nbsp;
+    <strong>Total Intérêts :</strong> {{ total_interets|floatformat:2 }} $
+</div>
+
+<table class="adminlist" style="width:100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Client</th>
+            <th>Produit</th>
+            <th>Quantité</th>
+            <th>Prix Unitaire</th>
+            <th>Montant</th>
+            <th>Intérêt</th>
+            <th>Mode Paiement</th>
+            <th>Statut</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for vente in ventes %}
+            {% for ligne in vente.lignes.all %}
+                {% with interet=(ligne.prix_unitaire|floatformat:2|floatval - (ligne.lot.prix_achat_unitaire|default:"0.00"|floatformat:2|floatval))|floatformat:2 %}
+                <tr>
+                    <td>{{ vente.id }}</td>
+                    <td>{{ vente.date_vente|date:"d/m/Y H:i" }}</td>
+                    <td>{{ vente.client }}</td>
+                    <td>{{ ligne.produit.nom }}</td>
+                    <td>{{ ligne.quantite }}</td>
+                    <td>{{ ligne.prix_unitaire|floatformat:2 }} $</td>
+                    <td>{{ ligne.montant|floatformat:2 }} $</td>
+                    <td>{{ interet|floatformat:2 }} $</td>
+                    <td>{{ vente.get_mode_paiement_display }}</td>
+                    <td>{{ vente.get_statut_display }}</td>
+                </tr>
+                {% endwith %}
+            {% endfor %}
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Aucune vente trouvée pour cette période.</p>
+{% endif %}
+{% endblock %}

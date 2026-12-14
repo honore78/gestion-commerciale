@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Virement</title>
+
+    <style>
+        body {
+            font-family: monospace;
+            font-size: 12px;
+            width: 280px;
+            margin: 0;
+            padding: 5px;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px dashed #000;
+            margin: 8px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 4px 0;
+            vertical-align: top;
+        }
+
+        .entete {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .produit {
+            font-weight: bold;
+        }
+
+        .quantite {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .signature {
+            margin-top: 30px;
+        }
+
+        @media print {
+            body {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="center">
+    <strong>Off. PHARMACEUTIQUE KARAMA2</strong><br>
+    PLACE MULAMBA/Bukavu/Sud-Kivu/RDC<br>
+    IdNat : 22-G 4701-N2448p<br>
+    Tél: +243 897 702 893, +243 994 450 385<br>
+    pharmaciekarama@gmail.com
+</div>
+
+<hr>
+
+<div class="center entete">
+    TICKET DE VIREMENT
+</div>
+
+<div class="center">
+    N° {{ expedition.id }}<br>
+    Date : {{ expedition.date_creation|date:"d/m/Y H:i" }}<br>
+    Agent : {{ expedition.utilisateur|default:"-" }}
+</div>
+
+<hr>
+
+<strong>DÉPÔT → MAGASIN</strong>
+
+<hr>
+
+<table>
+    <tr>
+        <td><strong>PRODUIT</strong></td>
+        <td class="quantite"><strong>QTÉ</strong></td>
+    </tr>
+
+    {% for ligne in lignes %}
+    <tr>
+        <td>
+            <span class="produit">
+                {{ ligne.lot_depot.produit.produit.nom }}
+            </span><br>
+            Lot : {{ ligne.lot_depot.numero_lot|default:"-" }}
+        </td>
+
+        <td class="quantite">
+            {{ ligne.quantite }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<div>
+    <strong>Nombre de lots :</strong> {{ lignes|length }}
+</div>
+
+<div class="center">
+    Merci !
+</div>
+
+<script>
+    window.onload = function () {
+        window.print();
+    };
+
+    window.onafterprint = function () {
+        window.location.href = "/admin/depot/virement/add/";
+    };
+</script>
+
+</body>
+</html>

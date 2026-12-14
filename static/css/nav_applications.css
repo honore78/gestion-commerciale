@@ -1,0 +1,57 @@
+
+/* =========================================
+   MENU LATERAL
+   ========================================= */
+
+#nav-sidebar .module:not(.application-ouverte) tbody {
+    display: none;
+}
+
+#nav-sidebar .module caption a.section {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+#nav-sidebar .module caption a.section::after {
+    content: "+";
+    float: right;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+#nav-sidebar .module.application-ouverte caption a.section::after {
+    content: "−";
+}
+
+
+/* =========================================
+   ACCUEIL : TABLEAUX DES APPLICATIONS
+   ========================================= */
+
+/* Conserver la largeur originale des applications */
+#content-main .module > table {
+    width: 100%;
+    table-layout: auto;
+}
+
+/* Conserver le fond bleu sur toute la largeur */
+#content-main .module > table > caption {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Masquer les modèles des applications fermées */
+#content-main .module > table > caption:not(:empty) ~ tbody {
+    display: none;
+}
+
+/* Afficher les modèles des applications ouvertes */
+#content-main .module.application-ouverte > table > caption:not(:empty) ~ tbody {
+    display: table-row-group;
+}
+
+/* Rendre les noms des applications cliquables */
+#content-main .module > table > caption a.section {
+    cursor: pointer;
+    text-decoration: none;
+}
