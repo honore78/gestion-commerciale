@@ -517,7 +517,7 @@ class VenteAdmin(admin.ModelAdmin):
 
     def rapport_button(self, obj):
         url = reverse("ventes:rapport_ventes")
-        return format_html('<a class="button" target="_blank" href="{}">Rapport Ventes</a>', url)
+        return format_html('<a class="button" target="_blank" href="{}">Rapport</a>', url)
 
     rapport_button.short_description = "Rapport"
 
