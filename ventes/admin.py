@@ -499,12 +499,19 @@ class VenteAdmin(admin.ModelAdmin):
                 'css/vente_mise_en_forme.css',
             )
         }
-        js = [
+        """js = [
             'autocomplete_light/select2.js',  # le JS de Select2
             'autocomplete_light/autocomplete.init.js',  # init DAL
             'autocomplete_light/autocomplete.js',  # core DAL
             'ventes/js/admin_autocomplete.js',  # ton JS perso
             'ventes/js/mode_paiement.js',  # ton JS pour paiement
+            'ventes/js/vente_scanner.js',
+        ]"""
+        js = [
+            'autocomplete_light/select2.js',
+            'autocomplete_light/autocomplete_light.js',
+            'ventes/js/admin_autocomplete.js',
+            'ventes/js/mode_paiement.js',
             'ventes/js/vente_scanner.js',
         ]
 
