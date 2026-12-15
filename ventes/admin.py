@@ -638,7 +638,7 @@ from .models import Paiement, Credit, Depense
 class PaiementForm(forms.ModelForm):
 
     class Media:
-        js = ("js/paiement.js",)
+        js = ("ventes/js/paiement.js",)
 
     total_credits = forms.DecimalField(
         label="Total crédits du client",
