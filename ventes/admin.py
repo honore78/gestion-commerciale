@@ -740,8 +740,11 @@ class PaiementAdmin(admin.ModelAdmin):
             'admin/js/jquery.init.js',
             'ventes/js/paiement.js',
         )
-        css = {
+        """css = {
             'all': ('css/select2.min.css',)
+        }"""
+        css = {
+            'all': ('vendor/select2/dist/css/select2.min.css',)
         }
 
         # ➕ Ajouter recherche
